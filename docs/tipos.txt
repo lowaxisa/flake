@@ -26,3 +26,6 @@ null
 string vazia
 lista vazia
 o propio false
+
+tipos diferentes ao serem comparados emitiram o seguinte erro:
+- [line x] ERROR: Invalid comparation with 2 types different

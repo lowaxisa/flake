@@ -7,19 +7,36 @@ TABELA DE OPERADORES ARITIMETICOS
 - subtrai
 * multiplica
 / divide
-Segue a precedencia matematica, / ou * esquerda pra direita e depois + ou - direita pra esquerda
+Segue a precedencia matematica, / ou * esquerda pra direita e depois + ou - esquerda pra direita
 
 ---------------------
 
-TABELA DE OPERADORES LOGICOS
-eq  - compara se são iguais dois elementos
-neq - compara se são diferentes
-and - se os dois forem iguals retorna true
-or  - se um dos dois forem iguais retorna true
-not - retorna o inverso booleano do elemento
+TABELA DE OPERADORES LOGICOS ARITIMETICOS (Sempre retornam true ou false)
+== - compara se são iguais dois elementos
+!= - compara se são diferentes
+>= - compara se é maior ou igual
+<= - compara se é menor ou igual
+>  - compara se é maior
+<  - compara se é menor
+
+TABELA DE OPERADORES LOGICOS BOOLEANOS (Sempre retornam true ou false)
+&& - se os dois forem iguals retorna true
+|| - se um dos dois forem iguais retorna true
+!  - retorna o inverso booleano do elemento
 
 PRECEDENCIA
-é da esquerda para direita na precedencia do que foi colocado
+é da esquerda para direita na precedencia do que foi colocado, os operadores logicos booleanos sempre são os ultimos a serem resolvidos
 
 ALTERNAR PRECEDENCIA
 para isso use () que faz o interpretador resolver o que tá entre () primeiro
+
+exemplo de if
+if 2 < 4 && 3 < 4
+    print("entrou no if")
+end
+// entrou no if
+
+o interpretador compara se 2 é menor que 4? sim logo fica true && 3 < 4
+ele resolve a segunda comapração de 3 menor que 4, da true e fica: true && true
+o operador logico AND ve que os dois são true e retorna true fica só: true
+o if então checa se é true o resultado final e por ser entra no corpo dele

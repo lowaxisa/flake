@@ -1,4 +1,18 @@
 # builtins.txt
 
-vazio ainda :p
-vou trabalhar isso no proximo commit
+A primeira builtin é o print
+A assinatura é print(string)
+Por padrão o interpretador implementa concatenação dos tipos para string
+por exemplo:
+"o numero é " + 2
+isso forma "o numero é 2"
+e então ele joga isso no buffer stdout do interpretador (veja mais em arquitetura)
+
+--- listas
+As builtins de listas são
+push(lista, elemento) // ele retorna a lista nova para não quebrar o padrão de tudo é copia
+erase(lista, indice) // retorna a copia da lista com o elemento especifico removido
+pop(lista) // remove o ultimo elemento da lista não tem retorno
+
+--- outros
+len(lista ou string) // retorna o tamanho dela

@@ -1,0 +1,13 @@
+# listas.txt
+
+Esse documento explica as capacidades padrões das listas
+Elas são mutaveis e tem operações builtins que alternam ela
+Exemplo de mutação
+
+minhalista = ["oi"]
+minhalista[0] = "tchau"
+
+if minhalista[0] == "tchau"
+    print("mudou")
+end
+// mudou
