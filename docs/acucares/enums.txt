@@ -1,0 +1,21 @@
+# acucares/enums.txt
+
+Enumeradores são uma freature muito util nas linguagens de programação
+Eles definem nomes que representam um numero exemplo
+
+enum Types
+    STRING = 2,
+    NULL, // 3 automatico o ultimo era 2
+    INTEGER = 3, // Erro esse numero no enum ja existia
+    FLOAT,
+    LIST,
+    REFERENCE, 
+end
+
+E os enums são os primeiros a serem resolvidos
+a sintaxe de acesso deles é digitar o nome do campo dentro do enum
+
+STRING
+
+isso basicamente vira o numero direto, mas evita ter
+no codigo numeros magicos afinal o que seria um 2 jogado lá no meio

@@ -1,0 +1,26 @@
+# acucares/escrita.txt
+
+listas declaradas em mais de uma linha ou com virgula no ultimo elemento ex dos dois juntos:
+
+frutas = [
+    "laranja",
+    "banana",
+    "melao",
+]
+
+--- Operadores aritimeticos especiais
+Temos esses operadores a seguir
++= soma direto a variavel
+-= subtrai ela direto
+*= multiplica por ela
+/= divide por ela
+
+na realidade algo como
+let a = 2
+a /= 2 * 4
+vira
+a = a / (2 * 4)
+
+afinal se fizesse isso
+a = a / 2 * 4 sairia 4
+o esperado é 2/8 que da 0.25

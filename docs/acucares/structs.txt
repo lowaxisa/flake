@@ -1,0 +1,67 @@
+# acucares/struct.txt
+
+As structs são basicamente uma lista com campos renomeados
+Por exemplo
+
+struct AguaComSal
+    TaComSal,
+    TemAguaNoCopo,
+end
+
+let meucopo = AguaComSal // inicializa a struct basicamente isso vira um [null, null]
+meucopo.TaComSal = true
+meucopo.TemAguaNoCopo = false
+Acesso por ponto é reservado pra structs e ai voce se pergunta
+E se eu atribuir direto ou como o interpretador sabe que campo é se tiver 2 com mesmo campos
+exato o interpretador não sabe e não vou implementar analise profunda
+Então pra garantia sempre faça isso pra structs
+
+let meucopo = [null, null]
+meucopo is AguaComSal
+meucopo.TemAguaNoCopo = true // da certo agora
+eu vou usar is pra indicar na linguagem que algo é um tipo struct personalizado
+
+Resumo
+
+pra atribuir a uma struct é
+let meucopo = AguaComSal
+
+aqui ja inferiu sozinho pela atribuição mas é raso
+o layer de açucar não anda simulando a execução
+então por exemplo
+
+struct Pessoa
+    id,
+    nome,
+end
+
+struct Empregos
+    nome,
+    salario,
+end
+
+struct Funcionario
+    pessoa is Pessoa, // o açucar aceita essa sintaxe e sabe que esse campo é uma struct Pessoa e não um valor escalar
+    emprego is Empregos,
+end
+
+func empregar_ela(pessoa, emprego)
+    let temp = Funcionario
+    temp.pessoa = pessoa
+    temp.emprego = emprego
+    return temp
+end
+
+let pessoa = Pessoa
+pessoa.id = 2
+pessoa.nome = "Abacate"
+pessoa = empregar_ela(pessoa, ["Engenharia", 1200])
+
+// pessoa.pessoa.nome = // Erro
+pessoa is Funcionario
+pessoa.pessoa.nome = "uva" // da certo
+
+O que ocorre é que beleza o layer sabe que pessoa em si é do tipo Funcionario
+mas opa a frente do acesso do campo pessoa ainda tem mais um acesso
+Então ele olha a tabela da struct pra ver se esse campo é uma struct e ai chama de novo ele mas agora com .nome sendo acessado do tipo Pessoa
+Ai é resolvido o indice e é retornado em cadeia

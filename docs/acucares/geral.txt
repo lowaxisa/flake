@@ -1,0 +1,5 @@
+# acucares/geral.txt
+
+Nesse documento você vê freatures que são só para deixar
+a linguagem mais legivel
+Por isso esse nome açucares

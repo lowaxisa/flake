@@ -1,3 +1,5 @@
+# leia_isso_primeiro.txt (esse ngc aq fica bonitim e me ajuda a me localizar no vscode)
+
 Eh esse daqui vai ser mais um proj pra coleção
 O nome flake vem de floco em inglês
 A extensão de arquivo vai ser .fk de Fla Ke

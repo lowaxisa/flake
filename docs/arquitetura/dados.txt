@@ -3,26 +3,26 @@
 Bom aqui exclareço o sistema de dados da Flake
 Todas as variaveis vivem em um dicionario com essa escrita
 
-HashMap<String, FlakeTypes>
+HashMap<u64 (Id), FlakeTypes>
 
-Elas são numeradas via id em hex
-0 ... 9 ... F por exemplo se a pessoa criou 15 variaveis durante o loop e o nome delas é indice
-
-"E": FlakeTypes (onde FlakeTypes ali é um FlakeTypes.Integer)
+Elas são numeradas sem reutilizar id
+por exemplo tu criou 15 variaveis em um loop, a 15 vista seria
+14: FlakeTypes (onde FlakeTypes ali é um FlakeTypes.Integer)
 O acesso sempre é por esse registro aqui os tipos da flake
 
 enum FlakeTypes {
     Null,
-    Integer(i32),
-    Float(f32),
+    Integer(i64),
+    Float(f64),
     Bool(bool),
     String(String),
-    Reference(String),
+    Reference(u64),
     List(Vec<FlakeTypes>),
 }
 
-Reference no nosso caso guarda o id hex de uma outra variavel no registro de variaveis
-O contador hex sempre sobe nunca desce
+Reference no nosso caso guarda o id de uma outra variavel no registro de variaveis
+O contador de ids sempre sobe nunca desce e não da erro ao dar overflow no u64 porque o tempo estimado pra chegar lá criando
+variaveis sem parar é ~50mil anos
 
 Sim você deve ter se perguntado como vai saber o nome se é um ID? bom pra isso existe a pilha:
 Vec<FlakeStackScope>
@@ -40,7 +40,7 @@ pub enum FlakeScopeTypes {
 
 pub struct FlakeStackScope {
     from: FlakeScopeTypes,
-    variables: HashMap<String, String>, // guarda nome variavel -> id dela
+    variables: HashMap<String, u64>, // guarda nome variavel -> id dela
 }
 
 Assim ao entrar se tivwer declaração adiciona nesse escopo
@@ -52,7 +52,7 @@ Global
 Function
 Function
 
-a procura funciona assim o interpretador ve no maximo um FunctionScope e infinitos NestedFunction
+a procura funciona assim o interpretador ve no maximo um Function e para, e ele ve infinitos NestedFunction, Loop, TryCatch e Condition
 se passa de um ele vai até o GlobalScope procurar a variavel se não achar da erro
 Na liberação do escopo atual ele le o hash variables e apaga do hashmap do registro de variaveis
 E libera o escopo atual
@@ -68,17 +68,17 @@ print(y) // 2
 
 isso vira no registro de variaveis
 
-"0": FlakeTypes::Integer(2),
-"1": FlakeTypes::Reference("0")
+0: FlakeTypes::Integer(2),
+1: FlakeTypes::Reference(0)
 
 e no hashmap da pilha
 
 --------
 from: Global
-variables: {"y": "0"}
+variables: {"y": 0}
 --------
 from: Condition
-variables: {"x": "1"}
+variables: {"x": 1}
 --------
 
 Se o x apontasse direto pra y no hashmap de escopo na hora que saisse ele ia liberar o y e abaixo explodiria
