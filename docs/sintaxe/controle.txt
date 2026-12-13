@@ -1,0 +1,26 @@
+# controle.txt
+
+Em questão de fluxo
+vai ter if, elif, else
+
+exemplo
+if condicao
+    ...
+end
+
+ou
+
+if condicao
+    ...
+else
+    ...
+end
+
+ou por ultimo
+if condicao
+    ...
+elif outra_condicao
+    ...
+else
+    ...
+end

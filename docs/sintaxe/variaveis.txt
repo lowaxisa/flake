@@ -1,0 +1,16 @@
+# variaveis.txt
+
+Aqui voce aprende a declarar variaveis escalares ou listas
+Exemplos abaixo
+
+--- definição basica
+ela é definida assim
+nome = valor
+
+para escalares é o acima, para listas é
+frutas = []
+
+ou com elementos
+frutas = ["banana", "melancia", "uva", "laranja"]
+
+a linguagem nao vai suportar dicionarios

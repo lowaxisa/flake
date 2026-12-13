@@ -1,0 +1,7 @@
+Eh esse daqui vai ser mais um proj pra coleção
+O nome flake vem de floco em inglês
+A extensão de arquivo vai ser .fk de Fla Ke
+
+O objetivo dela é ser uma lang pra auxiliar em projetos modulares onde precisa
+ter uma linguagem que seja livre pra inventar API, não precise recompilar nada e seja leve e pequena
+E sim eu nem sei rust direito mas vou fazer isso

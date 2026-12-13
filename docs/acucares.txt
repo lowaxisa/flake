@@ -1,0 +1,14 @@
+# acucares.txt
+
+Os açucares são algo que facilita a escrita no dia a dia
+são eles:
+
+listas declaradas em mais de uma linha ou com virgula no ultimo elemento ex dos dois juntos:
+
+frutas = [
+    "laranja",
+    "banana",
+    "melao",
+]
+
+por enquanto eh só esse mesmo

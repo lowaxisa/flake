@@ -1,0 +1,4 @@
+# geral.txt
+
+A sintaxe vai ser bem simples
+Todas estruturas terminam com end

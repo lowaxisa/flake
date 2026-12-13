@@ -1,0 +1,34 @@
+# funcoes.txt
+
+elas serão bem simples
+se declara uma e pode usar return se quiser
+
+func minhafuncao(contexto)
+    print(contexto)
+    return 1
+end
+
+suco = minhafuncao("uva")
+// uva vai pra stdout e suco vira 1
+
+ou
+
+func arroz(context)
+    print(contexto)
+end
+
+prato = arroz("naooo")
+// naooo vai pra stdout e ao voltar da erro por não ter retorno a função
+
+há também uma funcionalidade na linguagem que pode facilitar funções genericas
+ela permite você chamar uma string como se fosse uma função como o exemplo mostrado abaixo
+
+func ola()
+    print("ola")
+end
+
+"ola"() // ola
+funcao = "ola"
+funcao() // ola
+lista = ["ola"]
+lista[0]() // ola

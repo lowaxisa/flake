@@ -1,0 +1,25 @@
+# operadores.txt
+
+Os operadores são tanto para aritimetica quanto para logica
+
+TABELA DE OPERADORES ARITIMETICOS
++ soma
+- subtrai
+* multiplica
+/ divide
+Segue a precedencia matematica, / ou * esquerda pra direita e depois + ou - direita pra esquerda
+
+---------------------
+
+TABELA DE OPERADORES LOGICOS
+eq  - compara se são iguais dois elementos
+neq - compara se são diferentes
+and - se os dois forem iguals retorna true
+or  - se um dos dois forem iguais retorna true
+not - retorna o inverso booleano do elemento
+
+PRECEDENCIA
+é da esquerda para direita na precedencia do que foi colocado
+
+ALTERNAR PRECEDENCIA
+para isso use () que faz o interpretador resolver o que tá entre () primeiro

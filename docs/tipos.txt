@@ -1,0 +1,28 @@
+# tipos.txt
+tipo null:
+apenas representa o nada
+
+tipo string:
+representa texto é declarado como algo entre aspas ex: "ola"
+
+tipo numerico:
+é um numero escalar naturalmente inteiro mas se der ponto decimal vira float
+declarado como: 1 ou pra float explicito é 1.0
+
+tipo booleano:
+é um verdadeiro ou falso
+é declarado como: true ou false
+
+tipo lista:
+é uma coleção de qualquer tipo
+não tem limites pode agrupar ["ola", true, null, [], 2, 3.0]
+para saber descobrir o tipo de cada elemento veja builtins.txt
+
+O que é truthy?
+truthy é algo que é considerado true mesmo não sendo, irei listar os "falses"
+
+numero que é zero
+null
+string vazia
+lista vazia
+o propio false

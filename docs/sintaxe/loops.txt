@@ -1,0 +1,16 @@
+# loops.txt
+
+vai ter 2 tipos mostrados abaixo
+
+for elemento in lista
+    ...
+end
+
+while condicao
+    ...
+end
+
+o for vai varrer cada elemento da lista e associar elemento a ele
+o while executa enquanto a condicao for verdadeira
+break vai parar os loops na hora
+continue volta pro inicio do loop

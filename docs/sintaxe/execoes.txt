@@ -1,0 +1,11 @@
+# execoes.txt
+
+para rodar codigo arriscado a linguagem tera try catch
+exemplo
+
+try
+    suco = null
+    suco() // suco não é uma função
+catch err
+    print("Ocorreu o erro" + err)
+end
