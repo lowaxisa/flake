@@ -8,8 +8,8 @@ Elas servem para você passar a variavel direto sem ser copia
 *referencia desreferencia aquela referencia, permitindo a mutar direto
 
 // exemplos
-fruta = "uva"
-ref = &fruta
+let fruta = "uva"
+let ref = &fruta
 *ref = "laranja"
 
 // fruta == laranja
@@ -21,7 +21,7 @@ func popular(listaref)
 end
 
 func entrada()
-    dados = []
+    let dados = []
     popular(&dados)
 end
 

@@ -47,3 +47,10 @@ Types.NULL = 1
 E por baixo a struct na realidade é uma lista fixa indexada
 E aquele = EnumTypes apenas diz ao interpretador inicialmente: associe a types uma lista de nulls
 ai as atribuições ja são indexadas como Types[x]
+
+--- Operadores aritimeticos especiais
+Temos esses operadores a seguir
++= soma direto a variavel
+-= subtrai ela direto
+*= multiplica por ela
+/= divide por ela

@@ -4,8 +4,8 @@ para rodar codigo arriscado a linguagem tera try catch
 exemplo
 
 try
-    suco = null
+    let suco = null
     suco() // suco não é uma função
-catch err
+catch err // let <nome> implicito
     print("Ocorreu o erro" + err)
 end

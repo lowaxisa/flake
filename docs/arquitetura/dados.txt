@@ -1,0 +1,85 @@
+# arquitetura/dados.txt
+
+Bom aqui exclareço o sistema de dados da Flake
+Todas as variaveis vivem em um dicionario com essa escrita
+
+HashMap<String, FlakeTypes>
+
+Elas são numeradas via id em hex
+0 ... 9 ... F por exemplo se a pessoa criou 15 variaveis durante o loop e o nome delas é indice
+
+"E": FlakeTypes (onde FlakeTypes ali é um FlakeTypes.Integer)
+O acesso sempre é por esse registro aqui os tipos da flake
+
+enum FlakeTypes {
+    Null,
+    Integer(i32),
+    Float(f32),
+    Bool(bool),
+    String(String),
+    Reference(String),
+    List(Vec<FlakeTypes>),
+}
+
+Reference no nosso caso guarda o id hex de uma outra variavel no registro de variaveis
+O contador hex sempre sobe nunca desce
+
+Sim você deve ter se perguntado como vai saber o nome se é um ID? bom pra isso existe a pilha:
+Vec<FlakeStackScope>
+
+a struct flakestackscope é
+
+pub enum FlakeScopeTypes {
+    Global,
+    Function,
+    NestedFunction,
+    Loop,
+    TryCatch,
+    Condition,
+}
+
+pub struct FlakeStackScope {
+    from: FlakeScopeTypes,
+    variables: HashMap<String, String>, // guarda nome variavel -> id dela
+}
+
+Assim ao entrar se tivwer declaração adiciona nesse escopo
+o interpretador ao ver o uso procura na pilha e vai descendo até o fim obs é por chamada de função isso
+O escopo global é diferente ele é separado por exemplo
+
+pensando em froms
+Global
+Function
+Function
+
+a procura funciona assim o interpretador ve no maximo um FunctionScope e infinitos NestedFunction
+se passa de um ele vai até o GlobalScope procurar a variavel se não achar da erro
+Na liberação do escopo atual ele le o hash variables e apaga do hashmap do registro de variaveis
+E libera o escopo atual
+
+Sobre as referencias elas não são um id direto, elas apontam pra uma variavel de tipo referencia que aponta pra real no registro
+exemplo de x apontando pra y
+
+let y = 2
+if true
+    let x = &y
+end
+print(y) // 2
+
+isso vira no registro de variaveis
+
+"0": FlakeTypes::Integer(2),
+"1": FlakeTypes::Reference("0")
+
+e no hashmap da pilha
+
+--------
+from: Global
+variables: {"y": "0"}
+--------
+from: Condition
+variables: {"x": "1"}
+--------
+
+Se o x apontasse direto pra y no hashmap de escopo na hora que saisse ele ia liberar o y e abaixo explodiria
+Isso não deve acontecer, o x tem que morrer como uma referencia que vivia só durante o escopo do if

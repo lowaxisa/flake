@@ -5,12 +5,21 @@ Exemplos abaixo
 
 --- definição basica
 ela é definida assim
-nome = valor
+let nome = valor
 
 para escalares é o acima, para listas é
-frutas = []
+let frutas = []
 
 ou com elementos
-frutas = ["banana", "melancia", "uva", "laranja"]
+let frutas = ["banana", "melancia", "uva", "laranja"]
 
 a linguagem nao vai suportar dicionarios
+
+Sobre shadowing ocorre isso por exemplo
+
+let saudacao = "ola"
+if true
+    let saudacao = "bem vindo"
+    print(saudacao) // bem vindo
+end
+print(saudacao) // ola

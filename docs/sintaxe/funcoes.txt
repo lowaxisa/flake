@@ -8,7 +8,7 @@ func minhafuncao(contexto)
     return 1
 end
 
-suco = minhafuncao("uva")
+let suco = minhafuncao("uva")
 // uva vai pra stdout e suco vira 1
 
 ou
@@ -17,7 +17,7 @@ func arroz(context)
     print(contexto)
 end
 
-prato = arroz("naooo")
+let prato = arroz("naooo")
 // naooo vai pra stdout e ao voltar da erro por não ter retorno a função
 
 há também uma funcionalidade na linguagem que pode facilitar funções genericas
@@ -28,7 +28,7 @@ func ola()
 end
 
 "ola"() // ola
-funcao = "ola"
+let funcao = "ola"
 funcao() // ola
-lista = ["ola"]
+let lista = ["ola"]
 lista[0]() // ola

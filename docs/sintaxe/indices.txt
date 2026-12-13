@@ -7,14 +7,14 @@ irei dizer como o indexamento delas funcionam
 
 primeiro listas seguem o padrão primeiro elemento é indice 0 por exemplo:
 
-lista = ["a", "b", "c"]
+let lista = ["a", "b", "c"]
 
 a lista tem 3 elementos
 mas o acesso começa de 0
 se eu quiser pegar o elemento "a" eu digito lista[0] se quiser o ultimo o indice sempre é numero_elementos - 1
 
 e em strings pra pegar um caractere é o mesmo:
-"ola"[0] = "o"
+"ola"[0] // "o"
 
 nessa linguagem não existe chars e o que ocorre com caracteres com mais de 1 byte não foi definido ainda depende
 de quando eu implementar em rust
