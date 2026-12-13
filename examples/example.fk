@@ -1,0 +1,48 @@
+enum Responses
+    Ok,
+    Err,
+end
+
+struct Request
+    cmd, // string
+    args, // list sliced
+end
+
+func req_handler(req)
+    let processed = true
+
+    if req.cmd == "say"
+        let buffer = ""
+
+        for arg in req.args
+            buffer += arg + " "
+        end
+
+        print(buffer)
+    else
+        processed = false
+    end
+
+    if processed
+        return Responses.Ok
+    else
+        return Responses.Err
+    end
+end
+
+func entry()
+    let req = Request
+    req.cmd = "say"
+    req.args = [
+        "Hello,",
+        "World!",
+    ]
+
+    if req_handler(req) == Responses.Ok
+        print("Ok")
+    else
+        print("Err")
+    end
+end
+
+entry()
