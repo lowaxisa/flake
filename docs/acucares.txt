@@ -11,4 +11,39 @@ frutas = [
     "melao",
 ]
 
-por enquanto eh só esse mesmo
+enums
+Eles definem nomes que representam um numero exemplo
+enum Types
+    STRING = 2,
+    NULL, // 3 automatico o ultimo era 2
+    INTEGER = 3, // Erro esse numero no enum ja existia
+    FLOAT,
+    LIST,
+    REFERENCE, 
+end
+
+o recomendado é usar ele no fluxo normal
+enum Types
+    STRING, // 0
+    NULL, // 1
+    INTEGER, // 2
+    FLOAT, // 3
+    LIST, // 4
+    REFERENCE, // 5 
+end
+
+por baixo isso vira essa struct
+struct EnumTypes
+    STRING,
+    NULL,
+    ...
+end
+
+Types = EnumTypes
+Types.STRING = 0
+Types.NULL = 1
+...
+
+E por baixo a struct na realidade é uma lista fixa indexada
+E aquele = EnumTypes apenas diz ao interpretador inicialmente: associe a types uma lista de nulls
+ai as atribuições ja são indexadas como Types[x]

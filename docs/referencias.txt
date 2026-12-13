@@ -1,0 +1,28 @@
+# referencias.txt
+
+Nesse cap você aprende sobre referencias
+Elas servem para você passar a variavel direto sem ser copia
+
+// sintaxe basica
+&variavel retorna a referencia dela
+*referencia desreferencia aquela referencia, permitindo a mutar direto
+
+// exemplos
+fruta = "uva"
+ref = &fruta
+*ref = "laranja"
+
+// fruta == laranja
+
+Agora listas
+
+func popular(listaref)
+    *listaref = ["usuario", null, "gostadefrutas", null]
+end
+
+func entrada()
+    dados = []
+    popular(&dados)
+end
+
+entrada() // dados vira ["usuario", null, "gostadefrutas", null]

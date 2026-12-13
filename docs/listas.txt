@@ -11,3 +11,5 @@ if minhalista[0] == "tchau"
     print("mudou")
 end
 // mudou
+
+Listas sempre são passadas por copia a não ser que você use o tipo especial: referencias (que na real funciona pra qualquer tipo)

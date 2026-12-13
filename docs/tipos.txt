@@ -18,6 +18,9 @@ tipo lista:
 não tem limites pode agrupar ["ola", true, null, [], 2, 3.0]
 para saber descobrir o tipo de cada elemento veja builtins.txt
 
+tipo referencia:
+Aponta pra outro elemento veja referencias.txt
+
 O que é truthy?
 truthy é algo que é considerado true mesmo não sendo, irei listar os "falses"
 
@@ -26,6 +29,7 @@ null
 string vazia
 lista vazia
 o propio false
+referencia que aponta pra nada
 
 tipos diferentes ao serem comparados emitiram o seguinte erro:
 - [line x] ERROR: Invalid comparation with 2 types different

@@ -9,10 +9,11 @@ isso forma "o numero é 2"
 e então ele joga isso no buffer stdout do interpretador (veja mais em arquitetura)
 
 --- listas
-As builtins de listas são
-push(lista, elemento) // ele retorna a lista nova para não quebrar o padrão de tudo é copia
-erase(lista, indice) // retorna a copia da lista com o elemento especifico removido
-pop(lista) // remove o ultimo elemento da lista não tem retorno
+As builtins de listas são (todos retornam a copia dela)
+push(lista, elemento) // coloca o elemento no final
+erase(lista, indice) // remove o elemento especifico
+pop(lista) // remove o elemento do topo
 
 --- outros
 len(lista ou string) // retorna o tamanho dela
+type(elemento) // retorna o tipo do elemento (obs os tipos são em caixa alta e por baixo são um numero (enums))
