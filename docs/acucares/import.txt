@@ -1,0 +1,7 @@
+# acucares/import.txt
+
+Os imports são a forma de adicionar um codigo no seu
+por exemplo
+
+import outroarquivo.fk
+ele basicamente substitui o codigo pelo outro fk

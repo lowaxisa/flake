@@ -25,35 +25,16 @@ O contador de ids sempre sobe nunca desce e não da erro ao dar overflow no u64 
 variaveis sem parar é ~50mil anos
 
 Sim você deve ter se perguntado como vai saber o nome se é um ID? bom pra isso existe a pilha:
-Vec<FlakeStackScope>
-
-a struct flakestackscope é
-
-pub enum FlakeScopeTypes {
-    Global,
-    Function,
-    NestedFunction,
-    Loop,
-    TryCatch,
-    Condition,
-}
-
-pub struct FlakeStackScope {
-    from: FlakeScopeTypes,
-    variables: HashMap<String, u64>, // guarda nome variavel -> id dela
-}
+Vec<HashMap<String, u64>> // guarda nome variavel -> id dela
 
 Assim ao entrar se tivwer declaração adiciona nesse escopo
-o interpretador ao ver o uso procura na pilha e vai descendo até o fim obs é por chamada de função isso
-O escopo global é diferente ele é separado por exemplo
+o interpretador ao ver o uso procura na pilha e vai descendo até o fim
 
-pensando em froms
-Global
-Function
-Function
+Basicamente ele vai procurando via pilha olhando se é uma Function se for ele vê até ali antes de ir pro escopo global
+Isso porque o escopo global é visivel por todos
 
-a procura funciona assim o interpretador ve no maximo um Function e para, e ele ve infinitos NestedFunction, Loop, TryCatch e Condition
-se passa de um ele vai até o GlobalScope procurar a variavel se não achar da erro
+a procura funciona assim o interpretador sempre pode subir na pilha e olhar as variaveis ali
+Se for function e não tiver nela ele pula pro indice 0 da pilha que é sempre o escopo global
 Na liberação do escopo atual ele le o hash variables e apaga do hashmap do registro de variaveis
 E libera o escopo atual
 
@@ -74,10 +55,8 @@ isso vira no registro de variaveis
 e no hashmap da pilha
 
 --------
-from: Global
 variables: {"y": 0}
 --------
-from: Condition
 variables: {"x": 1}
 --------
 

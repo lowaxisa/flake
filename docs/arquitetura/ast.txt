@@ -1,0 +1,29 @@
+# ast.txt
+
+Aqui é as docs reais da AST da flake
+Bom ela existe pra simplificar o codigo
+Precisamos no rust dessa estrutura
+
+struct FlakeScopeBlock {
+    type: FlakeScopeTypes,
+    src: Vec<FlakeLine>,
+}
+
+onde FlakeLine é um
+
+enum FlakeLine {
+    Block(FlakeScopeBlock),
+    Line(String),
+}
+
+basicamente pode ser outro bloco aninhado ou um escopo
+lembrando que tem tipos de escopo
+
+pub enum FlakeAstTypes {
+    Global,
+    Function(String), // nome da funcao
+    NestedFunction(String), // Nome de funções aninhadas
+    Loop,
+    TryCatch,
+    Condition,
+}

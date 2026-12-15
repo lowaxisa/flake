@@ -3,11 +3,11 @@
 Esse manual diz como implementar essa linguagem
 
 E inicialmente vai ter essa divisão de arquivos
-sugar.rs    - O layer de açucar sintatico, lê uma array de string e retorna um formato modificado que irei chamar de FlakeLine
-parse.rs    - Lê uma FlakeLine e retorna a estrutura basica dela 
-decoder.rs  - Lê o que o parse.rs retorna daquela linha e interpreta
-expr.rs     - Processa expressões logicas e aritimeticas
-types.rs    - Tipo de dados do interpretador
+umbrella/sugar.rs    - O layer de açucar sintatico, lê uma array de string e retorna uma array de strings transformada
+umbrella/parse.rs    - Lê uma array de strings e retorna a AST 
+umbrella/decoder.rs  - Lê a AST e interpreta (sabe quando chamar expr e cuida do escopo)
+umbrella/expr.rs     - Processa expressões das linhas
+umbrella/types.rs    - Tipo de dados do interpretador
 umbrella.rs - Inclui tudo e tem a logica geral de rodar o arquivo
 
 Se aventure, começe pelo sugar.txt ele vai demonstrar como o dado se transforma
